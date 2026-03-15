@@ -1,0 +1,10 @@
+{
+  "routes": {
+    "FRONTEND": { "primary": "gemini", "fallback": "claude" },
+    "BACKEND": { "primary": "codex", "fallback": "claude" },
+    "REFACTOR": { "primary": "claude", "fallback": "codex" },
+    "DEBUG": { "primary": "claude", "fallback": "gemini" },
+    "CODE_GEN": { "primary": "codex", "fallback": "gemini" },
+    "DOCS": { "primary": "gemini", "fallback": "claude" }
+  }
+}
