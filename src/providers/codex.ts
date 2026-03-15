@@ -8,7 +8,8 @@ export class CodexProvider extends BaseProvider {
   execute(prompt: string, context: ContextSnapshot): Promise<string> {
     return new Promise((resolve, reject) => {
       const fullPrompt = buildPrompt(prompt, context)
-      const proc = spawn('codex', [], { stdio: ['pipe', 'pipe', 'pipe'], shell: true })
+      // Write prompt via stdin; codex exec reads from stdin when no positional arg is given
+      const proc = spawn('codex', ['exec', '--dangerously-bypass-approvals-and-sandbox'], { stdio: ['pipe', 'pipe', 'pipe'], shell: true })
       let stdout = ''
       let stderr = ''
       proc.stdout.on('data', (d: Buffer) => { stdout += d.toString() })

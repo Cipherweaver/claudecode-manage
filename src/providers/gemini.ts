@@ -8,7 +8,8 @@ export class GeminiProvider extends BaseProvider {
   execute(prompt: string, context: ContextSnapshot): Promise<string> {
     return new Promise((resolve, reject) => {
       const fullPrompt = buildPrompt(prompt, context)
-      const proc = spawn('gemini', [], { stdio: ['pipe', 'pipe', 'pipe'], shell: true })
+      // Positional arg triggers non-interactive mode and exits naturally with code 0
+      const proc = spawn('gemini', [fullPrompt, '--output-format', 'text', '-y'], { stdio: ['ignore', 'pipe', 'pipe'], shell: true })
       let stdout = ''
       let stderr = ''
       proc.stdout.on('data', (d: Buffer) => { stdout += d.toString() })
@@ -18,8 +19,6 @@ export class GeminiProvider extends BaseProvider {
         else reject(new Error(`gemini exited ${code}: ${stderr.trim()}`))
       })
       proc.on('error', reject)
-      proc.stdin.write(fullPrompt)
-      proc.stdin.end()
     })
   }
 
